@@ -1,0 +1,848 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hôtel Vélora — Sanctuary &amp; Boutique Stay, Ubud, Bali</title>
+  <meta name="description" content="Hôtel Vélora is a quiet luxury boutique sanctuary tucked into the misty valleys of Ubud, Bali. Twenty-four private suites and villas, seasonal dining, and restorative spa rituals." />
+  <meta property="og:title" content="Hôtel Vélora — Sanctuary &amp; Boutique Stay, Ubud, Bali" />
+  <meta property="og:description" content="Twenty-four private suites and villas tucked quietly amidst the misty valleys and terraced rice fields of Ubud, Bali." />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="assets/images/hero.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23263028'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='Georgia,serif' font-size='34' fill='%23F8F5F0'%3EV%3C/text%3E%3C/svg%3E" />
+  <link rel="preload" as="image" href="assets/images/hero.jpg" fetchpriority="high" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,300;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,300;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,300;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" /></noscript>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <!-- Reading Progress Hairline -->
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
+  <!-- Navigation Header -->
+  <header class="site-header" id="siteHeader">
+    <div class="header-inner">
+      <button class="menu-toggle" id="menuToggle" aria-label="Open navigation menu" aria-expanded="false">
+        <span></span>
+        <span></span>
+      </button>
+
+      <nav class="nav-links nav-left" aria-label="Primary navigation left">
+        <a href="#story">Story</a>
+        <a href="#rooms">Suites &amp; Villas</a>
+        <a href="#sanctuary">Sanctuary</a>
+      </nav>
+
+      <a href="#home" class="brand-logo" aria-label="Hôtel Vélora Home">
+        <span class="brand-name">VÉLORA</span>
+        <span class="brand-sub">UBUD · BALI</span>
+      </a>
+
+      <div class="nav-right-group">
+        <nav class="nav-links nav-right" aria-label="Primary navigation right">
+          <a href="#experiences">Experiences</a>
+          <a href="#gallery">Gallery</a>
+          <a href="#journal">Journal</a>
+        </nav>
+
+        <div class="header-actions">
+          <button class="icon-action-btn" id="searchOpenBtn" aria-label="Quick search (Ctrl+K)" title="Search (Ctrl+K)">⌕</button>
+          <button class="icon-action-btn" id="staysOpenBtn" aria-label="My saved stays" title="My Stays">
+            ☰<span class="badge-count" id="staysCount" style="display:none;">0</span>
+          </button>
+          <button class="icon-action-btn" id="themeToggle" aria-label="Toggle dusk ambience" title="Toggle Dusk Mode">◐</button>
+          <button class="icon-action-btn" id="wishlistOpenBtn" aria-label="Open saved suites" title="Saved Suites">
+            ♡<span class="badge-count" id="wishlistCount" style="display:none;">0</span>
+          </button>
+          <button class="currency-toggle" id="currencyToggle" aria-label="Switch currency">
+            <span class="curr-active" id="currPrimary">USD</span> / <span id="currSecondary">IDR</span>
+          </button>
+          <button class="btn-book-nav" data-open-booking>Reserve</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Drawer Navigation -->
+  <div class="mobile-nav" id="mobileNav" aria-hidden="true">
+    <div class="mobile-nav-inner">
+      <div class="mobile-nav-header">
+        <span class="brand-name">VÉLORA</span>
+        <button class="mobile-close" id="mobileClose" aria-label="Close menu">&times;</button>
+      </div>
+      <nav class="mobile-nav-links">
+        <a href="#story">Story</a>
+        <a href="#rooms">Suites &amp; Villas</a>
+        <a href="#sanctuary">Sanctuary</a>
+        <a href="#experiences">Experiences</a>
+        <a href="#gallery">Gallery</a>
+        <a href="#journal">Journal</a>
+      </nav>
+      <div class="mobile-nav-footer">
+        <div class="mobile-quick-tools">
+          <button type="button" class="mobile-tool-btn" id="mobileWishlistBtn">♡ Saved Suites</button>
+          <button type="button" class="mobile-tool-btn" id="mobileStaysBtn">☰ My Stays</button>
+          <button type="button" class="mobile-tool-btn" id="mobileThemeBtn">◐ Dusk Mode</button>
+          <button type="button" class="mobile-tool-btn" id="mobileCurrencyBtn">USD / IDR</button>
+        </div>
+        <p>Jalan Raya Sanggingan No. 88, Ubud, Bali</p>
+        <p>+62 361 898 4210 · reservations@hotelvelora.com</p>
+        <button class="btn-primary btn-full" data-open-booking>Reserve Your Stay</button>
+      </div>
+    </div>
+  </div>
+
+  <main>
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+      <div class="hero-media">
+        <img src="assets/images/hero.jpg" alt="Hôtel Vélora infinity pool overlooking the misty tropical valley of Ubud, Bali" class="hero-img" id="heroImg" fetchpriority="high" decoding="sync" width="1600" height="900" />
+        <div class="hero-overlay"></div>
+      </div>
+
+      <div class="hero-content">
+        <p class="eyebrow light">Ubud, Bali · Est. 2019 · <span id="heroBaliTime">--:-- WITA</span></p>
+        <h1 class="hero-title">
+          Stillness <em>designed</em><br />for the unhurried soul.
+        </h1>
+        <p class="hero-subtitle">
+          Twenty-four private suites and villas tucked quietly amidst the misty valleys and terraced rice fields of Ubud, Bali.
+        </p>
+      </div>
+
+      <!-- Floating Quick Booking Bar -->
+      <div class="booking-bar" role="region" aria-label="Quick room availability search">
+        <form class="booking-bar-form" id="quickBookForm">
+          <div class="booking-field">
+            <label for="qbCheckin">Check-in</label>
+            <input type="date" id="qbCheckin" required />
+          </div>
+          <div class="booking-divider"></div>
+          <div class="booking-field">
+            <label for="qbCheckout">Check-out</label>
+            <input type="date" id="qbCheckout" required />
+          </div>
+          <div class="booking-divider"></div>
+          <div class="booking-field">
+            <label for="qbGuests">Guests</label>
+            <select id="qbGuests">
+              <option value="1">1 Guest</option>
+              <option value="2" selected>2 Guests</option>
+              <option value="3">3 Guests</option>
+              <option value="4">4 Guests</option>
+            </select>
+          </div>
+          <div class="booking-divider"></div>
+          <div class="booking-field">
+            <label for="qbRoom">Suite Type</label>
+            <select id="qbRoom">
+              <option value="all">All Suites &amp; Villas</option>
+              <option value="garden-suite">Garden Courtyard Suite</option>
+              <option value="valley-suite">Valley Canopy Suite</option>
+              <option value="pool-villa">Private Plunge Pool Villa</option>
+              <option value="sanctuary-villa">Ubud Sanctuary Villa</option>
+              <option value="penthouse">The Vélora Penthouse</option>
+              <option value="atelier-suite">Horizon Pool Suite</option>
+            </select>
+          </div>
+          <button type="submit" class="btn-booking-bar">Check Availability</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- Story / Manifesto Section -->
+    <section class="section story-section" id="story">
+      <div class="container">
+        <div class="story-grid">
+          <div class="story-text reveal">
+            <p class="eyebrow">Our Philosophy</p>
+            <h2 class="section-title">
+              A sanctuary where <em>architecture</em><br />whispers with nature.
+            </h2>
+            <p class="lead-text">
+              Inspired by the warmth of traditional Balinese residences and the quiet restraint of editorial modernism, Hôtel Vélora weaves together local travertine, reclaimed teak, and soft morning light.
+            </p>
+            <p class="body-text">
+              We believe true luxury lives not in spectacle, but in generous space, intuitive hospitality, and unhurried mornings over warm herbal tea as mist drifts gently up from the Sanggingan ridge.
+            </p>
+
+            <div class="story-stats" id="storyStats">
+              <div class="stat-item">
+                <span class="stat-number" data-count="24" data-decimals="0">24</span>
+                <span class="stat-label">Private Suites &amp; Villas</span>
+              </div>
+              <div class="stat-item">
+                <span class="stat-number" data-count="3.2" data-decimals="1" data-suffix=" Ha">3.2 Ha</span>
+                <span class="stat-label">Gardens &amp; Valley</span>
+              </div>
+              <div class="stat-item">
+                <span class="stat-number" data-count="4.9" data-decimals="1" data-suffix="/5">4.9/5</span>
+                <span class="stat-label">Guest Rating</span>
+              </div>
+            </div>
+
+            <a href="#sanctuary" class="text-link">Explore Spaces &amp; Sanctuary →</a>
+          </div>
+
+          <div class="story-media reveal reveal-delay-1">
+            <div class="image-frame vertical-frame">
+              <img src="assets/images/story.jpg" alt="Travertine stone colonnade and quiet courtyard at Hôtel Vélora, Ubud" loading="lazy" decoding="async" />
+            </div>
+            <p class="image-caption">Main Colonnade — Late afternoon light over hand-cut local stone.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Editorial Marquee Ribbon -->
+    <div class="marquee-band" aria-hidden="true">
+      <div class="marquee-track">
+        <span>Quiet Luxury</span><i class="marquee-dot"></i>
+        <span>Local Travertine</span><i class="marquee-dot"></i>
+        <span>Ubud, Bali</span><i class="marquee-dot"></i>
+        <span>Farm-to-Table Dining</span><i class="marquee-dot"></i>
+        <span>Private Pool Villas</span><i class="marquee-dot"></i>
+        <span>Restorative Bathhouse</span><i class="marquee-dot"></i>
+        <span>Quiet Luxury</span><i class="marquee-dot"></i>
+        <span>Local Travertine</span><i class="marquee-dot"></i>
+        <span>Ubud, Bali</span><i class="marquee-dot"></i>
+        <span>Farm-to-Table Dining</span><i class="marquee-dot"></i>
+        <span>Private Pool Villas</span><i class="marquee-dot"></i>
+        <span>Restorative Bathhouse</span><i class="marquee-dot"></i>
+      </div>
+    </div>
+
+    <!-- Rooms & Suites Section -->
+    <section class="section rooms-section" id="rooms">
+      <div class="container">
+        <div class="section-header-split reveal">
+          <div>
+            <p class="eyebrow">The Collection</p>
+            <h2 class="section-title">Rooms, Suites &amp; <em>Private Villas</em></h2>
+          </div>
+          <div class="filter-tabs" role="tablist" aria-label="Filter accommodations by category">
+            <button class="filter-tab active" data-filter="all" role="tab" aria-selected="true">All</button>
+            <button class="filter-tab" data-filter="suite" role="tab" aria-selected="false">Suites</button>
+            <button class="filter-tab" data-filter="villa" role="tab" aria-selected="false">Villas</button>
+            <button class="filter-tab" data-filter="penthouse" role="tab" aria-selected="false">Penthouse</button>
+          </div>
+        </div>
+
+        <div class="rooms-grid" id="roomsGrid">
+          <!-- Populated dynamically by js/main.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Sanctuary & Amenities Editorial Section -->
+    <section class="section sanctuary-section" id="sanctuary">
+      <div class="container">
+        <div class="section-center-header reveal">
+          <p class="eyebrow">Sanctuary &amp; Dining</p>
+          <h2 class="section-title">Rituals for <em>body</em> &amp; senses</h2>
+          <p class="body-text centered">
+            Every space at Hôtel Vélora is composed around a slower rhythm, inviting you to linger effortlessly from dawn until dusk.
+          </p>
+        </div>
+
+        <!-- Feature 1: Dining -->
+        <div class="editorial-row reveal">
+          <div class="editorial-image">
+            <div class="image-frame landscape-frame">
+              <img src="assets/images/dining.jpg" alt="Kala Restaurant with warm brass lighting and natural linen tables at dusk" loading="lazy" decoding="async" />
+            </div>
+          </div>
+          <div class="editorial-content">
+            <span class="editorial-num">01</span>
+            <p class="eyebrow">Gastronomy</p>
+            <h3 class="editorial-title">Kala Restaurant</h3>
+            <p class="body-text">
+              Seasonal menus celebrating Ubud’s local farmers and highland botanicals, cooked slowly over aged coffee-wood embers. Enjoy sunlit breakfasts by the terrace or intimate tasting dinners paired with curated biodynamic wines.
+            </p>
+            <ul class="detail-list">
+              <li>À la carte Breakfast: 07:00 – 11:00 WITA</li>
+              <li>Evening Tasting Menu: 18:00 – 22:30 WITA</li>
+              <li>Private lantern-lit valley dining available</li>
+            </ul>
+            <div class="inline-btn-group">
+              <button class="btn-outline" data-open-booking data-addon="dining">Reserve Table &amp; Package</button>
+              <button class="btn-text-action" id="openMenuModalBtn">View Seasonal Menu →</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Feature 2: Spa -->
+        <div class="editorial-row reverse reveal">
+          <div class="editorial-image">
+            <div class="image-frame landscape-frame">
+              <img src="assets/images/spa.jpg" alt="Soraia Spa sanctuary with carved stone soaking tub and warm timber slats" loading="lazy" decoding="async" />
+            </div>
+          </div>
+          <div class="editorial-content">
+            <span class="editorial-num">02</span>
+            <p class="eyebrow">Restoration</p>
+            <h3 class="editorial-title">Soraia Spa &amp; Bathhouse</h3>
+            <p class="body-text">
+              A travertine-walled healing sanctuary offering traditional Balinese boreh &amp; deep-tissue massage, warm floral soaking baths, and organic essential oil rituals distilled from mountain spices.
+            </p>
+            <ul class="detail-list">
+              <li>Carved volcanic stone tubs &amp; herbal steam</li>
+              <li>Open-air yoga pavilion facing the jungle</li>
+              <li>Private in-villa treatments on request</li>
+            </ul>
+            <div class="inline-btn-group">
+              <button class="btn-outline" data-open-booking data-addon="spa">Add Spa Ritual</button>
+              <button class="btn-text-action" id="openSpaModalBtn">View Spa Rituals →</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Curated Experiences / Local Guide -->
+    <section class="section experiences-section" id="experiences">
+      <div class="container">
+        <div class="section-header-split reveal">
+          <div>
+            <p class="eyebrow">Local Guide</p>
+            <h2 class="section-title">Curated <em>Experiences</em> in Ubud</h2>
+          </div>
+          <p class="body-text max-w-sm">
+            Our concierge designs intimate private journeys revealing the quiet, timeless character of Bali.
+          </p>
+        </div>
+
+        <div class="experiences-grid" id="experiencesGrid">
+          <!-- Populated by js/main.js -->
+        </div>
+
+        <!-- Distance & Location Guide -->
+        <div class="location-guide reveal">
+          <div class="location-guide-header">
+            <div>
+              <p class="eyebrow light">Getting Around Ubud</p>
+              <h3 class="location-guide-title">Distances from the Sanctuary</h3>
+            </div>
+            <div class="loc-filters" id="locFilters">
+              <button class="loc-chip active" data-loc="all">All</button>
+              <button class="loc-chip" data-loc="nature">Nature</button>
+              <button class="loc-chip" data-loc="culture">Culture</button>
+              <button class="loc-chip" data-loc="arrival">Arrival</button>
+            </div>
+          </div>
+          <div class="location-grid" id="locationGrid">
+            <!-- Populated by js/main.js -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Seasonal Offers & Packages -->
+    <section class="section offers-section" id="offers">
+      <div class="container">
+        <div class="section-center-header reveal">
+          <p class="eyebrow">Direct Privileges</p>
+          <h2 class="section-title">Seasonal <em>Offers</em> &amp; Retreats</h2>
+          <p class="body-text centered">
+            Curated stays designed around unhurried rest. Use code <strong>VELORA10</strong> or <strong>SANCTUARY15</strong> at checkout.
+          </p>
+        </div>
+        <div class="offers-grid" id="offersGrid">
+          <!-- Populated by js/main.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section class="section gallery-section" id="gallery">
+      <div class="container">
+        <div class="section-center-header reveal">
+          <p class="eyebrow">Visual Archive</p>
+          <h2 class="section-title">Glimpses of <em>Life</em> at Vélora</h2>
+          <div class="gallery-filters" id="galleryFilters">
+            <button class="filter-tab active" data-gal-cat="all">All</button>
+            <button class="filter-tab" data-gal-cat="architecture">Architecture</button>
+            <button class="filter-tab" data-gal-cat="suites">Suites</button>
+            <button class="filter-tab" data-gal-cat="sanctuary">Dining &amp; Spa</button>
+            <button class="filter-tab" data-gal-cat="valley">Valley</button>
+          </div>
+        </div>
+
+        <div class="gallery-masonry" id="galleryGrid">
+          <!-- Populated by js/main.js — balanced 4×3 bento grid -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="section testimonials-section">
+      <div class="container narrow">
+        <div class="testimonial-wrap reveal">
+          <p class="eyebrow">Guest Reflections</p>
+          <div class="testimonial-slider" id="testimonialSlider">
+            <blockquote class="testimonial-quote" id="testimonialQuote">
+              “Hôtel Vélora is not just a place to stay—it is the quiet pause we didn’t realize we needed. The architecture is deeply calming and every detail feels sincere.”
+            </blockquote>
+            <div class="testimonial-meta">
+              <strong id="testimonialAuthor">Claire Laurent</strong>
+              <span id="testimonialOrigin">Paris · Private Plunge Pool Villa</span>
+            </div>
+          </div>
+          <div class="testimonial-controls">
+            <button class="circle-btn" id="prevTestimonial" aria-label="Previous testimonial">←</button>
+            <div class="testimonial-dots" id="testimonialDots"></div>
+            <button class="circle-btn" id="nextTestimonial" aria-label="Next testimonial">→</button>
+          </div>
+          <div class="rating-summary">
+            <div class="rating-score"><strong>4.9</strong><span>/ 5.0</span></div>
+            <div class="rating-bars">
+              <div class="rbar"><span>Architecture</span><div><i style="width:98%"></i></div><em>4.9</em></div>
+              <div class="rbar"><span>Hospitality</span><div><i style="width:100%"></i></div><em>5.0</em></div>
+              <div class="rbar"><span>Tranquility</span><div><i style="width:96%"></i></div><em>4.8</em></div>
+            </div>
+            <button class="btn-outline btn-sm" id="openReviewModalBtn">Leave a Note</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Press & Recognition Strip -->
+      <div class="container">
+        <div class="press-strip reveal">
+          <p class="press-label">Featured In</p>
+          <div class="press-logos">
+            <span>Condé Nast Traveler</span>
+            <span>Architectural Digest</span>
+            <span>Kinfolk</span>
+            <span>Monocle</span>
+            <span>Wallpaper*</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Journal Section -->
+    <section class="section journal-section" id="journal">
+      <div class="container">
+        <div class="section-header-split reveal">
+          <div>
+            <p class="eyebrow">Vélora Journal</p>
+            <h2 class="section-title">Notes, Design &amp; <em>Travel</em></h2>
+          </div>
+        </div>
+
+        <div class="journal-grid" id="journalGrid">
+          <!-- Populated by js/main.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ Accordion Section -->
+    <section class="section faq-section" id="faq">
+      <div class="container narrow">
+        <div class="section-center-header reveal">
+          <p class="eyebrow">Good to Know</p>
+          <h2 class="section-title">Frequently Asked <em>Questions</em></h2>
+        </div>
+        <div class="faq-list reveal" id="faqList">
+          <!-- Populated by js/main.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Closing CTA Banner -->
+    <section class="cta-banner">
+      <div class="cta-bg">
+        <img src="assets/images/experience-ubud.jpg" alt="Misty sunrise along emerald terraced rice fields in Ubud, Bali" loading="lazy" decoding="async" />
+        <div class="cta-overlay"></div>
+      </div>
+      <div class="container cta-content reveal">
+        <p class="eyebrow light">2027 Season · Direct Privileges</p>
+        <h2 class="cta-title">Return to your own <em>rhythm</em>.</h2>
+        <p class="cta-sub">
+          Reserve directly through our sanctuary to enjoy daily breakfast at Kala Restaurant, an organic herbal welcome ritual, and flexible late check-out.
+        </p>
+        <div class="cta-actions">
+          <button class="btn-light" data-open-booking>Reserve Now</button>
+          <a href="#rooms" class="btn-ghost-light">Explore All Suites</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <span class="brand-name footer-logo">VÉLORA</span>
+          <p class="footer-tagline">
+            A quiet boutique sanctuary nestled among the misty hills and rice terraces of Ubud, Bali.
+          </p>
+          <form class="newsletter-form" id="newsletterForm">
+            <label for="newsletterEmail" class="sr-only">Email address</label>
+            <input type="email" id="newsletterEmail" placeholder="Your email for seasonal notes" required />
+            <button type="submit" aria-label="Subscribe to newsletter">→</button>
+          </form>
+          <p class="newsletter-msg" id="newsletterMsg"></p>
+        </div>
+
+        <div class="footer-col">
+          <h4>Explore</h4>
+          <ul>
+            <li><a href="#story">Our Story</a></li>
+            <li><a href="#rooms">Suites &amp; Villas</a></li>
+            <li><a href="#sanctuary">Dining &amp; Spa</a></li>
+            <li><a href="#experiences">Local Guide</a></li>
+            <li><a href="#journal">Journal</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Contact &amp; Location</h4>
+          <ul>
+            <li>Jalan Raya Sanggingan No. 88</li>
+            <li>Ubud, Gianyar, Bali 80571</li>
+            <li><a href="tel:+623618984210">+62 361 898 4210</a></li>
+            <li><a href="mailto:reservations@hotelvelora.com">reservations@hotelvelora.com</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Information</h4>
+          <ul>
+            <li>Check-in: 14:00 WITA</li>
+            <li>Check-out: 12:00 WITA</li>
+            <li><a href="#" data-open-booking>Cancellation Policy</a></li>
+            <li><a href="#gallery">Instagram · @hotelvelora</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>© 2027 Hôtel Vélora Ubud. All rights reserved.</p>
+        <p class="footer-note">Ubud, Bali · <span id="footerBaliTime">--:-- WITA</span> · 24°C Valley Breeze</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Floating Compare Bar -->
+  <div class="compare-bar" id="compareBar" aria-hidden="true">
+    <span id="compareBarText">0 suites selected to compare</span>
+    <div class="compare-bar-actions">
+      <button type="button" class="btn-text-light" id="clearCompareBtn">Clear</button>
+      <button type="button" class="btn-light btn-sm" id="openCompareBtn">Compare Suites</button>
+    </div>
+  </div>
+
+  <!-- Compare Modal -->
+  <div class="modal-backdrop" id="compareModal" aria-hidden="true" role="dialog" aria-modal="true">
+    <div class="modal-card modal-compare">
+      <button class="modal-close" id="compareModalClose" aria-label="Close comparison">&times;</button>
+      <p class="eyebrow">Side by Side</p>
+      <h3 class="modal-title">Compare Selected Suites</h3>
+      <div class="compare-table-wrap" id="compareTableWrap"></div>
+    </div>
+  </div>
+
+  <!-- Wishlist Modal -->
+  <div class="modal-backdrop" id="wishlistModal" aria-hidden="true" role="dialog" aria-modal="true">
+    <div class="modal-card modal-wishlist">
+      <button class="modal-close" id="wishlistModalClose" aria-label="Close saved suites">&times;</button>
+      <p class="eyebrow">Your Shortlist</p>
+      <h3 class="modal-title">Saved Suites &amp; Villas</h3>
+      <div class="wishlist-items" id="wishlistItems"></div>
+    </div>
+  </div>
+
+  <!-- Kala Restaurant Menu Modal -->
+  <div class="modal-backdrop" id="menuModal" aria-hidden="true" role="dialog" aria-modal="true">
+    <div class="modal-card modal-menu">
+      <button class="modal-close" id="menuModalClose" aria-label="Close menu">&times;</button>
+      <p class="eyebrow">Kala Restaurant · Ubud</p>
+      <h3 class="modal-title">Seasonal Dining Menu</h3>
+      <div class="menu-tabs" id="menuTabs">
+        <button class="menu-tab active" data-menu="breakfast">Breakfast</button>
+        <button class="menu-tab" data-menu="allday">All-Day</button>
+        <button class="menu-tab" data-menu="tasting">Evening Tasting</button>
+      </div>
+      <div class="menu-items-list" id="menuItemsList"></div>
+    </div>
+  </div>
+
+  <!-- Leave a Review Modal -->
+  <div class="modal-backdrop" id="reviewModal" aria-hidden="true" role="dialog" aria-modal="true">
+    <div class="modal-card modal-review">
+      <button class="modal-close" id="reviewModalClose" aria-label="Close review form">&times;</button>
+      <p class="eyebrow">Share Your Stay</p>
+      <h3 class="modal-title">Leave a Reflection</h3>
+      <form id="reviewForm" class="booking-form">
+        <div class="form-group">
+          <label for="revName">Your Name</label>
+          <input type="text" id="revName" placeholder="e.g. Elena Rossi" required />
+        </div>
+        <div class="form-group">
+          <label for="revOrigin">City &amp; Suite</label>
+          <input type="text" id="revOrigin" placeholder="e.g. Milan · Garden Courtyard Suite" required />
+        </div>
+        <div class="form-group">
+          <label for="revQuote">Your Reflection</label>
+          <textarea id="revQuote" rows="4" placeholder="Tell us about your quietest moment at Hôtel Vélora..." required></textarea>
+        </div>
+        <button type="submit" class="btn-primary btn-full">Publish Reflection</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Global Quick Search Modal (Ctrl+K) -->
+  <div class="modal-backdrop" id="searchModal" aria-hidden="true" role="dialog" aria-modal="true">
+    <div class="modal-card modal-search">
+      <button class="modal-close" id="searchModalClose" aria-label="Close search">&times;</button>
+      <p class="eyebrow">Quick Search · Ctrl+K</p>
+      <input type="search" id="searchInput" class="search-input" placeholder="Search suites, spa rituals, menu dishes, FAQs..." autocomplete="off" />
+      <div class="search-results" id="searchResults"></div>
+    </div>
+  </div>
+
+  <!-- Soraia Spa Rituals Modal -->
+  <div class="modal-backdrop" id="spaModal" aria-hidden="true" role="dialog" aria-modal="true">
+    <div class="modal-card modal-menu">
+      <button class="modal-close" id="spaModalClose" aria-label="Close spa menu">&times;</button>
+      <p class="eyebrow">Soraia Spa &amp; Bathhouse</p>
+      <h3 class="modal-title">Healing Rituals &amp; Therapies</h3>
+      <div class="menu-items-list" id="spaItemsList" style="margin-top:1.5rem;"></div>
+      <div style="margin-top:1.5rem;">
+        <button type="button" class="btn-primary btn-full" id="spaBookNowBtn">Add Spa Ritual to Reservation</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- My Stays (Reservation History) Modal -->
+  <div class="modal-backdrop" id="staysModal" aria-hidden="true" role="dialog" aria-modal="true">
+    <div class="modal-card modal-wishlist">
+      <button class="modal-close" id="staysModalClose" aria-label="Close reservation history">&times;</button>
+      <p class="eyebrow">Your Itinerary</p>
+      <h3 class="modal-title">Saved Reservations</h3>
+      <div class="wishlist-items" id="staysItems"></div>
+    </div>
+  </div>
+
+  <!-- Ambient Soundscape Toggle -->
+  <button class="sound-toggle" id="soundToggle" aria-label="Toggle ambient valley breeze audio" title="Ambient Valley Soundscape">
+    <span class="sound-icon">♪</span>
+    <span class="sound-label">Ambience</span>
+  </button>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <!-- Back to Top Micro Control -->
+  <button class="back-to-top" id="backToTop" aria-label="Back to top">↑</button>
+
+  <!-- Room Detail Modal -->
+  <div class="modal-backdrop" id="roomModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="roomModalTitle">
+    <div class="modal-card modal-room">
+      <button class="modal-close" id="roomModalClose" aria-label="Close room details">&times;</button>
+      <div class="modal-room-grid">
+        <div class="modal-room-media">
+          <img src="" alt="" id="roomModalImg" />
+          <div class="room-modal-thumbs" id="roomModalThumbs"></div>
+        </div>
+        <div class="modal-room-info">
+          <p class="eyebrow" id="roomModalCategory">Suite</p>
+          <h3 class="modal-title" id="roomModalTitle">Suite Name</h3>
+          <p class="modal-price" id="roomModalPrice">$0 <span>/ night</span></p>
+          <p class="body-text" id="roomModalDesc"></p>
+
+          <div class="room-specs-grid" id="roomModalSpecs"></div>
+
+          <h4 class="mini-heading">Signature Amenities</h4>
+          <ul class="amenities-chips" id="roomModalAmenities"></ul>
+
+          <div class="modal-actions modal-actions-split">
+            <button type="button" class="btn-outline" id="roomShareBtn">Share ↗</button>
+            <button class="btn-primary btn-full" id="roomModalBookBtn">Reserve This Suite</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Booking Drawer / Modal -->
+  <div class="modal-backdrop" id="bookingModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="bookingModalTitle">
+    <div class="modal-card modal-booking">
+      <button class="modal-close" id="bookingModalClose" aria-label="Close reservation form">&times;</button>
+
+      <div id="bookingFormContainer">
+        <p class="eyebrow">Direct Reservation</p>
+        <h3 class="modal-title" id="bookingModalTitle">Reserve Your Stay</h3>
+
+        <form id="bookingForm" class="booking-form">
+          <div class="form-row">
+            <div class="form-group">
+              <label for="bkRoom">Select Suite / Villa</label>
+              <select id="bkRoom" required></select>
+            </div>
+            <div class="form-group">
+              <label for="bkGuests">Number of Guests</label>
+              <select id="bkGuests">
+                <option value="1">1 Guest</option>
+                <option value="2" selected>2 Guests</option>
+                <option value="3">3 Guests</option>
+                <option value="4">4 Guests</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="bkCheckin">Check-in</label>
+              <input type="date" id="bkCheckin" required />
+            </div>
+            <div class="form-group">
+              <label for="bkCheckout">Check-out</label>
+              <input type="date" id="bkCheckout" required />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label>Optional Experiences</label>
+            <div class="addons-list">
+              <label class="addon-item">
+                <input type="checkbox" value="spa" data-usd="65" data-idr="950000" />
+                <span>Soraia Massage &amp; Bathhouse Ritual (for 2)</span>
+                <strong class="addon-price-label" data-addon-price="spa">+ $65</strong>
+              </label>
+              <label class="addon-item">
+                <input type="checkbox" value="dining" data-usd="80" data-idr="1200000" />
+                <span>Private Valley-Edge Tasting Dinner</span>
+                <strong class="addon-price-label" data-addon-price="dining">+ $80</strong>
+              </label>
+              <label class="addon-item">
+                <input type="checkbox" value="transfer" data-usd="45" data-idr="650000" />
+                <span>Private Airport Transfer (Round Trip)</span>
+                <strong class="addon-price-label" data-addon-price="transfer">+ $45</strong>
+              </label>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="bkName">Full Name</label>
+              <input type="text" id="bkName" placeholder="e.g. Claire Laurent" required />
+            </div>
+            <div class="form-group">
+              <label for="bkEmail">Email Address</label>
+              <input type="email" id="bkEmail" placeholder="name@email.com" required />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="bkPhone">Phone / WhatsApp</label>
+            <input type="tel" id="bkPhone" placeholder="+62 812 3456 7890" required />
+          </div>
+
+          <div class="form-group" id="flightInfoGroup" style="display:none;">
+            <label for="bkFlight">Arrival Flight &amp; Time (Optional)</label>
+            <input type="text" id="bkFlight" placeholder="e.g. GA-412 · Arriving 15:30 WITA" />
+          </div>
+
+          <div class="form-group">
+            <label>Ubud Season Availability Snapshot</label>
+            <div class="avail-calendar" id="availCalendar"></div>
+            <div class="avail-legend">
+              <span><i class="dot avail"></i>Available</span>
+              <span><i class="dot limited"></i>Limited</span>
+              <span><i class="dot peak"></i>Peak</span>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="bkPromo">Privilege / Promo Code (Optional)</label>
+            <div class="promo-row">
+              <input type="text" id="bkPromo" placeholder="Try VELORA10 or SANCTUARY15" />
+              <button type="button" class="btn-outline btn-sm" id="applyPromoBtn">Apply</button>
+            </div>
+            <p class="promo-feedback" id="promoFeedback"></p>
+          </div>
+
+          <div class="booking-summary" id="bookingSummary">
+            <div class="summary-line">
+              <span id="sumRoomLabel">Garden Courtyard Suite × 2 nights</span>
+              <span id="sumRoomPrice">$0</span>
+            </div>
+            <div class="summary-line" id="sumAddonsRow" style="display:none;">
+              <span>Optional experiences</span>
+              <span id="sumAddonsPrice">$0</span>
+            </div>
+            <div class="summary-line discount-line" id="sumDiscountRow" style="display:none;">
+              <span id="sumDiscountLabel">Privilege discount</span>
+              <span id="sumDiscountPrice">-$0</span>
+            </div>
+            <div class="summary-line">
+              <span>Taxes &amp; service charge (10%)</span>
+              <span id="sumTaxPrice">$0</span>
+            </div>
+            <div class="summary-total">
+              <span>Estimated Total</span>
+              <strong id="sumTotalPrice">$0</strong>
+            </div>
+          </div>
+
+          <button type="submit" class="btn-primary btn-full">Confirm Reservation</button>
+          <p class="form-note">No payment is charged now. Our Ubud reservations team will confirm availability via email &amp; WhatsApp.</p>
+        </form>
+      </div>
+
+      <!-- Confirmation View -->
+      <div id="bookingSuccess" class="booking-success" style="display:none;">
+        <div class="success-icon">✓</div>
+        <p class="eyebrow">Reservation Request Received</p>
+        <h3 class="modal-title">Thank you, <span id="confGuestName">Guest</span>.</h3>
+        <p class="body-text">
+          We have received your stay request. Your reference code is:
+        </p>
+        <div class="ref-code" id="confRefCode">VLR-2027-0000</div>
+        <div class="conf-actions">
+          <button type="button" class="btn-outline btn-sm" id="copyRefBtn">Copy Reference</button>
+          <button type="button" class="btn-outline btn-sm" id="printConfBtn">Print / Save Summary</button>
+        </div>
+        <div class="conf-details" id="confDetails"></div>
+        <button class="btn-primary btn-full" id="bookingDoneBtn">Done</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Journal Reader Modal -->
+  <div class="modal-backdrop" id="journalModal" aria-hidden="true" role="dialog" aria-modal="true">
+    <div class="modal-card modal-journal">
+      <button class="modal-close" id="journalModalClose" aria-label="Close article">&times;</button>
+      <div class="journal-modal-media">
+        <img src="" alt="" id="journalModalImg" />
+      </div>
+      <div class="journal-modal-body">
+        <p class="eyebrow" id="journalModalMeta"></p>
+        <h3 class="modal-title" id="journalModalTitle"></h3>
+        <div class="journal-modal-content" id="journalModalContent"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Gallery Lightbox -->
+  <div class="lightbox" id="lightbox" aria-hidden="true" role="dialog" aria-modal="true">
+    <button class="lightbox-close" id="lightboxClose" aria-label="Close gallery">&times;</button>
+    <button class="lightbox-nav prev" id="lightboxPrev" aria-label="Previous photo">←</button>
+    <div class="lightbox-content">
+      <img src="" alt="" id="lightboxImg" />
+      <p class="lightbox-caption" id="lightboxCaption"></p>
+    </div>
+    <button class="lightbox-nav next" id="lightboxNext" aria-label="Next photo">→</button>
+  </div>
+
+  <script src="js/main.js" defer></script>
+</body>
+</html>
