@@ -1152,12 +1152,6 @@
     updateStaysBadge();
     updateBookingSummary();
 
-    // Editorial Preloader fade-out
-    const preloader = document.getElementById('preloader');
-    if (preloader) {
-      setTimeout(() => preloader.classList.add('hidden'), 650);
-    }
-
     // Live Ubud, Bali Time (WITA / UTC+8)
     const updateBaliTime = () => {
       try {
@@ -1176,26 +1170,66 @@
     updateBaliTime();
     setInterval(updateBaliTime, 30000);
 
-    // Header scroll effect, progress bar, subtle hero parallax & back-to-top
+    // Unified rAF-throttled scroll handler (header, progress, parallax, back-to-top, scrollspy)
     const header = document.getElementById('siteHeader');
     const heroImg = document.getElementById('heroImg');
     const progressEl = document.getElementById('scrollProgress');
     const backToTop = document.getElementById('backToTop');
-    window.addEventListener('scroll', () => {
+    const navAnchors = document.querySelectorAll('.nav-links a[href^="#"]');
+    const spyItems = Array.from(navAnchors)
+      .map(a => ({ a, el: document.querySelector(a.getAttribute('href')), top: 0 }))
+      .filter(i => i.el);
+
+    const prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let docScrollable = 1;
+    let isDesktop = window.innerWidth > 900;
+
+    const recalcScrollMetrics = () => {
+      isDesktop = window.innerWidth > 900;
+      docScrollable = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+      spyItems.forEach(item => { item.top = item.el.offsetTop; });
+    };
+    recalcScrollMetrics();
+    window.addEventListener('resize', recalcScrollMetrics, { passive: true });
+    window.addEventListener('load', recalcScrollMetrics, { passive: true });
+
+    let ticking = false;
+    const onScrollFrame = () => {
       const y = window.scrollY;
       header.classList.toggle('scrolled', y > 60);
-      if (heroImg && y < window.innerHeight * 1.2) {
-        heroImg.style.transform = `scale(1.03) translateY(${y * 0.14}px)`;
+
+      if (heroImg && isDesktop && !prefersReducedMotion && y < window.innerHeight * 1.1) {
+        heroImg.style.transform = `translate3d(0, ${y * 0.12}px, 0) scale(1.03)`;
       }
+
       if (progressEl) {
-        const docHeight = document.documentElement.scrollHeight - window.innerHeight;
-        const pct = docHeight > 0 ? Math.min(100, (y / docHeight) * 100) : 0;
-        progressEl.style.width = `${pct}%`;
+        const ratio = Math.min(1, Math.max(0, y / docScrollable));
+        progressEl.style.transform = `scaleX(${ratio})`;
       }
+
       if (backToTop) {
         backToTop.classList.toggle('visible', y > 500);
       }
+
+      const pos = y + 180;
+      let activeHref = '';
+      for (let i = 0; i < spyItems.length; i++) {
+        if (pos >= spyItems[i].top) activeHref = `#${spyItems[i].el.id}`;
+      }
+      spyItems.forEach(item => {
+        item.a.classList.toggle('active', item.a.getAttribute('href') === activeHref);
+      });
+
+      ticking = false;
+    };
+
+    window.addEventListener('scroll', () => {
+      if (!ticking) {
+        requestAnimationFrame(onScrollFrame);
+        ticking = true;
+      }
     }, { passive: true });
+    onScrollFrame();
 
     if (backToTop) {
       backToTop.addEventListener('click', () => {
@@ -1341,19 +1375,7 @@
       cb.addEventListener('change', toggleFlightField);
     });
 
-    // Scrollspy active nav link
-    const navAnchors = document.querySelectorAll('.nav-links a[href^="#"]');
-    const spySections = Array.from(navAnchors).map(a => document.querySelector(a.getAttribute('href'))).filter(Boolean);
-    window.addEventListener('scroll', () => {
-      const pos = window.scrollY + 180;
-      let activeId = '';
-      spySections.forEach(sec => {
-        if (pos >= sec.offsetTop) activeId = sec.id;
-      });
-      navAnchors.forEach(a => {
-        a.classList.toggle('active', a.getAttribute('href') === `#${activeId}`);
-      });
-    }, { passive: true });
+    // Scrollspy handled by unified rAF scroll loop above
 
     // Currency toggle
     document.getElementById('currencyToggle').addEventListener('click', toggleCurrency);
