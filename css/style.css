@@ -1465,7 +1465,18 @@ body.theme-dusk .sound-toggle {
 .nav-links {
   display: flex;
   align-items: center;
-  gap: clamp(1.1rem, 1.8vw, 1.9rem);
+  gap: clamp(0.8rem, 1.3vw, 1.5rem);
+}
+
+.nav-links a {
+  font-size: 0.7rem;
+  font-weight: 400;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  position: relative;
+  opacity: 0.92;
+  transition: opacity 0.3s ease;
 }
 
 .nav-left {
